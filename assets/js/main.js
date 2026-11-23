@@ -132,7 +132,15 @@
     roadmap.steps.forEach(function (step) {
       var li = document.createElement("li");
       if (step.status !== "todo") li.className = step.status;
-      li.appendChild(document.createTextNode((lang === "tr" && step.title.tr) || step.title.en));
+      var t = document.createElement("span");
+      t.appendChild(document.createTextNode((lang === "tr" && step.title.tr) || step.title.en));
+      if (step.note && typeof step.note.en === "string") {
+        var n = document.createElement("span");
+        n.className = "note";
+        n.textContent = (lang === "tr" && step.note.tr) || step.note.en;
+        t.appendChild(n);
+      }
+      li.appendChild(t);
       if (step.date) {
         var d = document.createElement("span");
         d.className = "when";

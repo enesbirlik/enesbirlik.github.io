@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   <!-- Used by the lazily loaded SO-101 viewer (assets/js/so101/) -->
   <script type="importmap">
     {
@@ -216,13 +216,13 @@
             <ul class="roadmap" id="roadmap" aria-label="Project roadmap"></ul>
             <script type="application/json" id="roadmap-fallback">
               {
-                "updated": "2026-11-21",
+                "updated": "2026-11-22",
                 "steps": [
                   { "id": "parts", "title": { "tr": "Parçalar, BOM & 3D baskılar", "en": "Parts, BOM & 3D prints" }, "status": "done" },
                   { "id": "assembly", "title": { "tr": "Montaj & ilk motor testi", "en": "Assembly & first motor test" }, "status": "done", "date": "2026-10-25" },
                   { "id": "calibration", "title": { "tr": "Kalibrasyon, URDF eşleştirme, fisheye kamera kalibrasyonu", "en": "Calibration, URDF matching, fisheye camera calibration" }, "status": "done", "date": "2026-11-01" },
                   { "id": "ros2-control", "title": { "tr": "C++ ros2_control arayüzü + MoveIt 2", "en": "C++ ros2_control interface + MoveIt 2" }, "status": "done", "date": "2026-11-21" },
-                  { "id": "perception", "title": { "tr": "Algı: ArUco + obje tespiti → klasik pick & place", "en": "Perception: ArUco + object detection → classical pick & place" }, "status": "active" },
+                  { "id": "perception", "title": { "tr": "Algı: ArUco + obje tespiti → klasik pick & place", "en": "Perception: ArUco + object detection → classical pick & place" }, "status": "active", "note": { "tr": "ArUco küp tespiti; gerçek kolda küp alma, bırakma ve 3 katlı istifleme çalışıyor", "en": "ArUco cube detection; pick, place and 3-high stacking work on the real arm" } },
                   { "id": "learning", "title": { "tr": "Behavior Tree + gösterim verisi + VLA politikası", "en": "Behavior Tree + demonstration data + VLA policy" }, "status": "todo" },
                   { "id": "hybrid", "title": { "tr": "Hibrit orkestrasyon & benchmark", "en": "Hybrid orchestration & benchmark" }, "status": "todo" }
                 ]
@@ -232,7 +232,8 @@
             <a class="link" href="https://github.com/enesbirlik/so101-hybrid-manipulation#devlog" target="_blank" rel="noopener">→ github.com/enesbirlik/so101-hybrid-manipulation</a>
           </div>
           <div class="now-visual">
-            <!-- Fallback schematic; hidden by .is-3d once the URDF viewer has loaded -->
+            <!-- Fallback schematic; only shown with .no-3d (viewer.js) or without JS -->
+            <noscript><style>.now-visual .schematic { visibility: visible; }</style></noscript>
             <svg class="schematic" aria-hidden="true" viewBox="0 0 340 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
               <!-- base -->
               <g stroke="var(--cyan)" stroke-width="2">
@@ -644,7 +645,8 @@
   </footer>
 
   <script src="assets/js/i18n.js?v=5" defer></script>
-  <script src="assets/js/main.js?v=4" defer></script>
-  <script src="assets/js/so101/viewer.js?v=6" type="module"></script>
+  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/so101/viewer.js?v=7" type="module"></script>
+  <script nomodule>document.querySelector(".now-visual").classList.add("no-3d");</script>
 </body>
 </html>

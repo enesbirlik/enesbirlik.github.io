@@ -1,7 +1,7 @@
-/* Entry point for the "Now Building" 3D view. Keeps the SVG schematic unless WebGL works,
-   the visitor doesn't prefer reduced motion, and the model actually loads. three.js and the
-   meshes are only fetched once the card is about to scroll into view. */
-const VERSION = "6"; // bump together with the ?v= on this script in index.html
+/* Entry point for the "Now Building" 3D view. The SVG schematic stays hidden and is only shown
+   (.no-3d) when WebGL is missing, the visitor prefers reduced motion, or the model fails to load.
+   three.js and the meshes are only fetched once the card is about to scroll into view. */
+const VERSION = "7"; // bump together with the ?v= on this script in index.html
 const URDF_URL = "assets/so101/so101.urdf";
 
 const host = document.querySelector(".now-visual");
@@ -29,11 +29,14 @@ if (host && "IntersectionObserver" in window && "ResizeObserver" in window &&
     if (live) live.dispose();
     if (viewer) viewer.dispose();
     viewer = live = null;
+    if (statusEl) statusEl.textContent = "";
     host.classList.remove("is-3d");
+    host.classList.add("no-3d");
   }
 
   async function load() {
     loading = true;
+    if (statusEl) statusEl.textContent = "loading 3D…";
     try {
       const [{ createScene }, { createIdleSource, watchLive }] = await Promise.all([
         import(`./scene.js?v=${VERSION}`),
@@ -67,4 +70,6 @@ if (host && "IntersectionObserver" in window && "ResizeObserver" in window &&
   visibleObs.observe(host);
 
   reducedMotion.addEventListener("change", (e) => { if (e.matches) fallback(); });
+} else if (host) {
+  host.classList.add("no-3d");
 }

@@ -1,11 +1,11 @@
 {
-  "updated": "2026-11-21",
+  "updated": "2026-11-22",
   "steps": [
     { "id": "parts", "title": { "tr": "Parçalar, BOM & 3D baskılar", "en": "Parts, BOM & 3D prints" }, "status": "done" },
     { "id": "assembly", "title": { "tr": "Montaj & ilk motor testi", "en": "Assembly & first motor test" }, "status": "done", "date": "2026-10-25" },
     { "id": "calibration", "title": { "tr": "Kalibrasyon, URDF eşleştirme, fisheye kamera kalibrasyonu", "en": "Calibration, URDF matching, fisheye camera calibration" }, "status": "done", "date": "2026-11-01" },
     { "id": "ros2-control", "title": { "tr": "C++ ros2_control arayüzü + MoveIt 2", "en": "C++ ros2_control interface + MoveIt 2" }, "status": "done", "date": "2026-11-21" },
-    { "id": "perception", "title": { "tr": "Algı: ArUco + obje tespiti → klasik pick & place", "en": "Perception: ArUco + object detection → classical pick & place" }, "status": "active" },
+    { "id": "perception", "title": { "tr": "Algı: ArUco + obje tespiti → klasik pick & place", "en": "Perception: ArUco + object detection → classical pick & place" }, "status": "active", "note": { "tr": "ArUco küp tespiti; gerçek kolda küp alma, bırakma ve 3 katlı istifleme çalışıyor", "en": "ArUco cube detection; pick, place and 3-high stacking work on the real arm" } },
     { "id": "learning", "title": { "tr": "Behavior Tree + gösterim verisi + VLA politikası", "en": "Behavior Tree + demonstration data + VLA policy" }, "status": "todo" },
     { "id": "hybrid", "title": { "tr": "Hibrit orkestrasyon & benchmark", "en": "Hybrid orchestration & benchmark" }, "status": "todo" }
   ]
