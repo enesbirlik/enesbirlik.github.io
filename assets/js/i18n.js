@@ -43,6 +43,15 @@ window.I18N_TR = {
     "SO-101 follower kolunu sıfırdan kurup C++ ros2_control arayüzüyle ROS 2'ye bağlıyorum. Asıl hedef hibrit manipülasyon: basit kısmı klasik kinematik ve MoveIt hızlıca çözsün, hassas kısmı öğrenilmiş bir politika (VLA) üstlensin, ikisini bir Behavior Tree orkestre etsin ve farkı ölçeyim.",
   // Roadmap steps are translated in data/roadmap.json, not here
   "progress": "ilerleme",
+  "SO-101 digital twin · drag to rotate": "SO-101 dijital ikizi · döndürmek için sürükle",
+  "build log on GitHub ↗": "GitHub'da günlük ↗",
+  "research question": "araştırma sorusu",
+  "When should control pass from a classical planner to a learned policy, and how does that handover change success rate and task time?":
+    "Kontrol klasik bir planlayıcıdan öğrenilmiş bir politikaya ne zaman devredilmeli, ve bu devir başarı oranını ve görev süresini nasıl etkiler?",
+  "10 entries": "10 kayıt",
+  "Open the repo": "Repoyu aç",
+  "Full devlog": "Tüm günlük",
+  "Photos, videos and the ROS 2 code are in the repo.": "Fotoğraflar, videolar ve ROS 2 kodu repoda.",
   "FIG. 00: SO-101 FOLLOWER": "ŞEKİL 00: SO-101 FOLLOWER",
 
   // Projects

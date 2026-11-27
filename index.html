@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   <!-- Used by the lazily loaded SO-101 viewer (assets/js/so101/) -->
   <script type="importmap">
     {
@@ -82,43 +82,10 @@
   <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero" id="top">
-      <div class="hero-bg" aria-hidden="true">
-        <svg viewBox="0 0 720 720" fill="none">
-          <g stroke="var(--cyan)" stroke-opacity=".35">
-            <circle cx="360" cy="360" r="340" stroke-dasharray="2 6"/>
-            <circle cx="360" cy="360" r="260"/>
-            <circle cx="360" cy="360" r="180" stroke-dasharray="2 6"/>
-            <circle cx="360" cy="360" r="100"/>
-            <path d="M360 10v700M10 360h700" stroke-dasharray="4 8"/>
-          </g>
-          <g class="lidar-sweep">
-            <path d="M360 360 L360 20 A340 340 0 0 1 600 120 Z" fill="url(#sweepGrad)"/>
-          </g>
-          <!-- point cloud returns -->
-          <g fill="var(--green)">
-            <circle cx="520" cy="190" r="2.5"/><circle cx="534" cy="204" r="2.5"/><circle cx="548" cy="220" r="2.5"/><circle cx="560" cy="238" r="2.5"/><circle cx="570" cy="258" r="2.5"/>
-            <circle cx="200" cy="230" r="2.5"/><circle cx="188" cy="250" r="2.5"/><circle cx="178" cy="272" r="2.5"/>
-            <circle cx="430" cy="560" r="2.5"/><circle cx="450" cy="552" r="2.5"/><circle cx="470" cy="542" r="2.5"/><circle cx="490" cy="530" r="2.5"/>
-            <circle cx="230" cy="520" r="2.5"/><circle cx="246" cy="534" r="2.5"/>
-            <circle cx="620" cy="380" r="2.5"/><circle cx="622" cy="402" r="2.5"/><circle cx="620" cy="424" r="2.5"/>
-          </g>
-          <!-- rover footprint -->
-          <g stroke="var(--green)" stroke-width="2">
-            <rect x="330" y="335" width="60" height="50" rx="4"/>
-            <path d="M360 335v-18M352 323l8-8 8 8"/>
-          </g>
-          <defs>
-            <radialGradient id="sweepGrad" cx="360" cy="360" r="340" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="var(--green)" stop-opacity=".0"/>
-              <stop offset="1" stop-color="var(--green)" stop-opacity=".22"/>
-            </radialGradient>
-          </defs>
-        </svg>
-      </div>
 
       <div class="wrap hero-grid">
         <div>
-          <div class="coords"><span>Turkey</span><span>ROS 2 · Humble</span><span>status: building</span></div>
+          <div class="coords"><span>Turkey</span><span>ROS 2 · Jazzy</span><span>status: building</span></div>
           <h1>Enes<br><span class="green">Birlik</span></h1>
           <p class="role">Robotics Software Engineer<span class="role-sub">ROS2<span class="sep">·</span>Navigation<span class="sep">·</span>Motion Planning<span class="sep">·</span>Embodied AI</span></p>
           <p class="lead">I build autonomous robots that work <strong>in the field, not just in simulation</strong>: localization, navigation, motion planning, and the embedded systems underneath them. I led a 35+ person team through the European Rover Challenge and won back-to-back TEKNOFEST 1st places along the way.</p>
@@ -136,14 +103,69 @@
         </div>
 
         <div>
-          <div class="terminal" id="terminal">
-            <div class="term-bar">
-              <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="term-title">visitor@enesbirlik: ~</div>
+          <div class="hero-panel">
+            <div class="panel-tabs" role="tablist" aria-label="Hero view">
+              <button type="button" role="tab" id="tab-3d" aria-controls="pane-3d" aria-selected="true"><span class="pulse-dot" aria-hidden="true"></span>3D model</button>
+              <button type="button" role="tab" id="tab-term" aria-controls="pane-term" aria-selected="false" tabindex="-1"><span class="tab-ps" aria-hidden="true">&gt;_</span>terminal</button>
             </div>
-            <div class="term-body" id="term-body">
-              <div class="term-line"><span class="term-ps">visitor@enesbirlik:<span class="path">~</span>$</span><span>neofetch</span></div>
-              <div class="term-out neofetch">
+            <div class="hero-pane" id="pane-3d" role="tabpanel" aria-labelledby="tab-3d">
+              <figure class="hero-arm">
+                <div class="arm-visual frame">
+                  <!-- Fallback schematic; only shown with .no-3d (viewer.js) or without JS -->
+                  <noscript><style>.arm-visual .schematic { visibility: visible; }</style></noscript>
+                  <svg class="schematic" aria-hidden="true" viewBox="0 0 340 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- base -->
+                    <g stroke="var(--cyan)" stroke-width="2">
+                      <rect x="110" y="250" width="120" height="22" rx="3"/>
+                      <rect x="140" y="232" width="60" height="18" rx="3"/>
+                    </g>
+                    <!-- links -->
+                    <g class="arm-swing">
+                      <g stroke="var(--text)" stroke-width="2.2">
+                        <path d="M162 232 L215 132"/><path d="M178 232 L231 132"/>
+                      </g>
+                      <circle cx="170" cy="240" r="9" stroke="var(--green)" stroke-width="2.2" fill="var(--panel-2)"/>
+                      <g class="arm-swing-2">
+                        <g stroke="var(--text)" stroke-width="2.2">
+                          <path d="M223 124 L292 98"/><path d="M228 140 L297 114"/>
+                        </g>
+                        <circle cx="223" cy="132" r="10" stroke="var(--green)" stroke-width="2.2" fill="var(--panel-2)"/>
+                        <circle cx="296" cy="106" r="8" stroke="var(--green)" stroke-width="2.2" fill="var(--panel-2)"/>
+                        <!-- gripper -->
+                        <g stroke="var(--amber)" stroke-width="2.2">
+                          <path d="M302 100 L322 88 L328 96"/><path d="M304 114 L326 116 L326 126"/>
+                        </g>
+                      </g>
+                    </g>
+                    <!-- dimension lines -->
+                    <g stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="3 4">
+                      <path d="M60 272 V60"/><path d="M54 272h12M54 60h12"/>
+                    </g>
+                    <text x="40" y="170" fill="var(--text-faint)" font-family="JetBrains Mono, monospace" font-size="10" transform="rotate(-90 40 170)">5-DOF + gripper</text>
+                    <g font-family="JetBrains Mono, monospace" font-size="10" fill="var(--green)">
+                      <text x="186" y="262">J1</text><text x="236" y="152">J3</text><text x="290" y="90">J5</text>
+                    </g>
+                    <text x="250" y="40" fill="var(--text-faint)" font-family="JetBrains Mono, monospace" font-size="10">6 × STS3215</text>
+                  </svg>
+                  <span class="fig-label">FIG. 00: SO-101 FOLLOWER</span>
+                  <span class="viz-status" id="viz-status" aria-live="polite"></span>
+                  <a class="viz-credit" href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">URDF © TheRobotStudio · Apache-2.0</a>
+                </div>
+                <figcaption class="arm-caption">
+                  <span>SO-101 digital twin · drag to rotate</span>
+                  <a href="https://github.com/enesbirlik/so101-hybrid-manipulation" target="_blank" rel="noopener">build log on GitHub ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="hero-pane" id="pane-term" role="tabpanel" aria-labelledby="tab-term" hidden>
+              <div class="terminal" id="terminal">
+                <div class="term-bar">
+                  <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <div class="term-title">visitor@enesbirlik: ~</div>
+                </div>
+                <div class="term-body" id="term-body">
+                  <div class="term-line"><span class="term-ps">visitor@enesbirlik:<span class="path">~</span>$</span><span>neofetch</span></div>
+                  <div class="term-out neofetch">
 <pre class="ascii" aria-hidden="true">███████╗███╗   ██╗███████╗███████╗
 ██╔════╝████╗  ██║██╔════╝██╔════╝
 █████╗  ██╔██╗ ██║█████╗  ███████╗
@@ -158,11 +180,13 @@
 <b>Uptime</b>:  5 yrs of robots
 <b>Shell</b>:   C++ / Python
 <b>Now</b>:     SO-101 + embodied AI</pre>
+                  </div>
+                  <div class="term-out d">Type <span class="g">help</span> to see available commands.</div>
+                </div>
               </div>
-              <div class="term-out d">Type <span class="g">help</span> to see available commands.</div>
+              <p class="term-hint">try: <kbd>projects</kbd> <kbd>whoami</kbd> <kbd>ros2 topic list</kbd> · <kbd>Tab</kbd> autocompletes, <kbd>↑</kbd> recalls history</p>
             </div>
           </div>
-          <p class="term-hint">try: <kbd>projects</kbd> <kbd>whoami</kbd> <kbd>ros2 topic list</kbd> · <kbd>Tab</kbd> autocompletes, <kbd>↑</kbd> recalls history</p>
         </div>
       </div>
     </section>
@@ -229,49 +253,25 @@
               }
             </script>
             <div class="progress"><span>progress</span><div class="progress-track"><span id="roadmap-bar" style="width:4%"></span></div><span id="roadmap-pct">0/7</span></div>
-            <a class="link" href="https://github.com/enesbirlik/so101-hybrid-manipulation#devlog" target="_blank" rel="noopener">→ github.com/enesbirlik/so101-hybrid-manipulation</a>
           </div>
-          <div class="now-visual">
-            <!-- Fallback schematic; only shown with .no-3d (viewer.js) or without JS -->
-            <noscript><style>.now-visual .schematic { visibility: visible; }</style></noscript>
-            <svg class="schematic" aria-hidden="true" viewBox="0 0 340 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <!-- base -->
-              <g stroke="var(--cyan)" stroke-width="2">
-                <rect x="110" y="250" width="120" height="22" rx="3"/>
-                <rect x="140" y="232" width="60" height="18" rx="3"/>
-              </g>
-              <!-- links -->
-              <g class="arm-swing">
-                <g stroke="var(--text)" stroke-width="2.2">
-                  <path d="M162 232 L215 132"/><path d="M178 232 L231 132"/>
-                </g>
-                <circle cx="170" cy="240" r="9" stroke="var(--green)" stroke-width="2.2" fill="var(--panel-2)"/>
-                <g class="arm-swing-2">
-                  <g stroke="var(--text)" stroke-width="2.2">
-                    <path d="M223 124 L292 98"/><path d="M228 140 L297 114"/>
-                  </g>
-                  <circle cx="223" cy="132" r="10" stroke="var(--green)" stroke-width="2.2" fill="var(--panel-2)"/>
-                  <circle cx="296" cy="106" r="8" stroke="var(--green)" stroke-width="2.2" fill="var(--panel-2)"/>
-                  <!-- gripper -->
-                  <g stroke="var(--amber)" stroke-width="2.2">
-                    <path d="M302 100 L322 88 L328 96"/><path d="M304 114 L326 116 L326 126"/>
-                  </g>
-                </g>
-              </g>
-              <!-- dimension lines -->
-              <g stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="3 4">
-                <path d="M60 272 V60"/><path d="M54 272h12M54 60h12"/>
-              </g>
-              <text x="40" y="170" fill="var(--text-faint)" font-family="JetBrains Mono, monospace" font-size="10" transform="rotate(-90 40 170)">5-DOF + gripper</text>
-              <g font-family="JetBrains Mono, monospace" font-size="10" fill="var(--green)">
-                <text x="186" y="262">J1</text><text x="236" y="152">J3</text><text x="290" y="90">J5</text>
-              </g>
-              <text x="250" y="40" fill="var(--text-faint)" font-family="JetBrains Mono, monospace" font-size="10">6 × STS3215</text>
-            </svg>
-            <span class="fig-label">FIG. 00: SO-101 FOLLOWER</span>
-            <span class="viz-status" id="viz-status" aria-live="polite"></span>
-            <a class="viz-credit" href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">URDF © TheRobotStudio · Apache-2.0</a>
-          </div>
+          <aside class="buildlog" aria-labelledby="buildlog-title">
+            <p class="buildlog-label">research question</p>
+            <blockquote class="buildlog-q">When should control pass from a classical planner to a learned policy, and how does that handover change success rate and task time?</blockquote>
+            <p class="buildlog-label" id="buildlog-title"><span class="ps">$</span> ls -t docs/devlog/ <span class="devlog-count" id="devlog-count">10 entries</span></p>
+            <!-- Static copy of the latest entries; main.js refreshes it from the repo README -->
+            <ol class="devlog" id="devlog">
+              <li><a href="https://github.com/enesbirlik/so101-hybrid-manipulation/blob/main/docs/devlog/2026-11-24-day-9.md" target="_blank" rel="noopener"><span class="day">Day 9</span><span class="t" lang="en">A steadier close-up, neighbours as obstacles, and a shake that the encoders could not see</span></a></li>
+              <li><a href="https://github.com/enesbirlik/so101-hybrid-manipulation/blob/main/docs/devlog/2026-11-22-day-8.md" target="_blank" rel="noopener"><span class="day">Day 8</span><span class="t" lang="en">Paper cubes: one crushed, then picked, placed and stacked three high</span></a></li>
+              <li><a href="https://github.com/enesbirlik/so101-hybrid-manipulation/blob/main/docs/devlog/2026-11-21-day-7.md" target="_blank" rel="noopener"><span class="day">Day 7</span><span class="t" lang="en">Gains, a gripper that could not close, and a first grasp attempt</span></a></li>
+            </ol>
+            <div class="cta">
+              <a class="btn btn-primary" href="https://github.com/enesbirlik/so101-hybrid-manipulation" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Open the repo
+              </a>
+              <a class="btn" href="https://github.com/enesbirlik/so101-hybrid-manipulation#devlog" target="_blank" rel="noopener">Full devlog</a>
+            </div>
+            <p class="buildlog-note">Photos, videos and the ROS 2 code are in the repo.</p>
+          </aside>
         </article>
       </div>
     </section>
@@ -644,9 +644,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n.js?v=5" defer></script>
-  <script src="assets/js/main.js?v=5" defer></script>
-  <script src="assets/js/so101/viewer.js?v=7" type="module"></script>
-  <script nomodule>document.querySelector(".now-visual").classList.add("no-3d");</script>
+  <script src="assets/js/i18n.js?v=6" defer></script>
+  <script src="assets/js/main.js?v=8" defer></script>
+  <script src="assets/js/so101/viewer.js?v=9" type="module"></script>
+  <script nomodule>document.querySelector(".arm-visual").classList.add("no-3d");</script>
 </body>
 </html>

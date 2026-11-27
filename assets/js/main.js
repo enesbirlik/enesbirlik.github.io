@@ -51,6 +51,7 @@
     langBtn.textContent = lang === "tr" ? "EN" : "TR";
     langBtn.setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçe'ye geç");
     if (roadmap) renderRoadmap();
+    if (typeof renderDevlogCount === "function") renderDevlogCount();
   }
 
   var initialLang = null;
@@ -174,6 +175,52 @@
       .catch(function () { /* keep the embedded copy */ });
   }
 
+  /* ---------- SO-101 devlog (latest entries, read from the repo README) ---------- */
+  var REPO = "https://github.com/enesbirlik/so101-hybrid-manipulation";
+  var README_URL = "https://raw.githubusercontent.com/enesbirlik/so101-hybrid-manipulation/main/README.md";
+  var DEVLOG_SHOWN = 3;
+  var devlogCount = null;
+
+  function renderDevlogCount() {
+    var el = document.getElementById("devlog-count");
+    if (el && devlogCount) el.textContent = devlogCount + (lang === "tr" ? " kayıt" : " entries");
+  }
+
+  if (window.fetch && document.getElementById("devlog")) {
+    fetch(README_URL, { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (md) {
+        // "- [Day 9 — Title](docs/devlog/2026-11-24-day-9.md) (dates)"
+        var re = /^- \[([^\]]+)\]\((docs\/devlog\/[\w.-]+\.md)\)/gm, m, entries = [];
+        while ((m = re.exec(md))) entries.push({ text: m[1], path: m[2] });
+        if (!entries.length) return;
+        entries.sort(function (a, b) { return a.path < b.path ? 1 : -1; }); // newest first (dated file names)
+        var list = document.getElementById("devlog");
+        list.textContent = "";
+        entries.slice(0, DEVLOG_SHOWN).forEach(function (e) {
+          var parts = e.text.split(/\s+[—–-]\s+/);
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = REPO + "/blob/main/" + e.path;
+          a.target = "_blank";
+          a.rel = "noopener";
+          var day = document.createElement("span");
+          day.className = "day";
+          day.textContent = parts.length > 1 ? parts.shift() : "";
+          var t = document.createElement("span");
+          t.className = "t";
+          t.lang = "en";
+          t.textContent = parts.join(" — ");
+          a.append(day, t);
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        devlogCount = entries.length;
+        renderDevlogCount();
+      })
+      .catch(function () { /* keep the static entries */ });
+  }
+
   /* ---------- Lightbox ---------- */
   var lastFocus = null;
   function openLightbox(src, caption) {
@@ -205,6 +252,29 @@
   document.querySelectorAll("[data-lightbox]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       openLightbox(btn.getAttribute("data-lightbox"), btn.getAttribute("data-caption"));
+    });
+  });
+
+  /* ---------- Hero tabs: 3D model / terminal ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.panel-tabs [role="tab"]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+    if (tab.id === "tab-term") {
+      var inp = document.querySelector("#term-body .term-input");
+      if (inp && !focus) inp.focus({ preventScroll: true });
+    }
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t, false); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
 
@@ -365,7 +435,7 @@
   };
 
   var NUKE_PATHS = [
-    "/usr/bin/ros2", "/opt/ros/humble/setup.bash", "/home/enes/ros2_ws/src", "/home/enes/kou_rover/nav2_params.yaml",
+    "/usr/bin/ros2", "/opt/ros/jazzy/setup.bash", "/home/enes/ros2_ws/src", "/home/enes/kou_rover/nav2_params.yaml",
     "/home/enes/so101/calibration.json", "/etc/teknofest/trophies", "/var/lib/coffee", "/assets/cv/Enes_Birlik_CV.pdf",
     "/assets/img/rover-teknofest.jpg", "/assets/css/style.css", "/assets/js/main.js", "/index.html"
   ];

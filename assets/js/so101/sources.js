@@ -27,28 +27,86 @@ export const HOME_POSE = {
   gripper: 0.35
 };
 
-// Gentle, non-repeating-looking sway around a pose: a few slow sines per joint.
+// Small sway layered on top of the routine so holds never look frozen: a few slow sines per joint.
 const SWAY = {
-  shoulder_pan: [0.22, 0.11, 0.0],
-  shoulder_lift: [0.07, 0.17, 1.3],
-  elbow_flex: [0.09, 0.13, 2.1],
-  wrist_flex: [0.10, 0.19, 0.6],
-  wrist_roll: [0.18, 0.09, 2.7],
-  gripper: [0.12, 0.31, 1.9]
+  shoulder_pan: [0.06, 0.11, 0.0],
+  shoulder_lift: [0.025, 0.17, 1.3],
+  elbow_flex: [0.03, 0.13, 2.1],
+  wrist_flex: [0.04, 0.19, 0.6],
+  wrist_roll: [0.06, 0.09, 2.7],
+  gripper: [0.03, 0.31, 1.9]
 };
 
+/* Idle routine: glance around, then pick an (imaginary) cube on one side and place it on the
+   other; the next cycle goes back the other way. Poses were checked against the URDF in the
+   hero view (shoulder_lift+ leans forward, elbow_flex+ folds the forearm down, wrist_flex+
+   points the gripper down, gripper ~0 closed … 1.2 open). */
+const POSE = {
+  home: HOME_POSE,
+  look: { shoulder_pan: 0.35, shoulder_lift: 0.38, elbow_flex: -0.48, wrist_flex: 0.0, wrist_roll: 0.45, gripper: 0.5 },
+  lookOther: { shoulder_pan: -0.4, shoulder_lift: 0.42, elbow_flex: -0.45, wrist_flex: 0.2, wrist_roll: -0.35, gripper: 0.5 },
+  ready: { shoulder_pan: 0, shoulder_lift: 0.2, elbow_flex: -0.6, wrist_flex: 1.0, wrist_roll: 0, gripper: 0.15 }
+};
+const SIDE_PAN = 0.55;
+const above = (side, grip, roll = 0) =>
+  ({ shoulder_pan: side * SIDE_PAN, shoulder_lift: 0.55, elbow_flex: -0.5, wrist_flex: 1.4, wrist_roll: roll, gripper: grip });
+const down = (side, grip, roll = 0) =>
+  ({ shoulder_pan: side * SIDE_PAN, shoulder_lift: 0.74, elbow_flex: -0.36, wrist_flex: 1.4, wrist_roll: roll, gripper: grip });
+const OPEN = 1.0, SHUT = 0.04, CARRY_ROLL = 0.9;
+
+// [seconds to move there, pose, seconds to hold]
+function half(side) {
+  return [
+    [1.6, POSE.home, 2.2],
+    [1.5, side > 0 ? POSE.look : POSE.lookOther, 0.9],
+    [1.3, side > 0 ? POSE.lookOther : POSE.look, 0.7],
+    [1.2, POSE.ready, 0.2],
+    [1.5, above(side, OPEN), 0.3],      // line up over the cube
+    [0.9, down(side, OPEN), 0.2],       // descend
+    [0.5, down(side, SHUT), 0.25],      // grasp
+    [0.8, above(side, SHUT), 0],        // lift
+    [2.0, above(-side, SHUT, side * CARRY_ROLL), 0.2], // carry across, turning the cube
+    [0.9, down(-side, SHUT, side * CARRY_ROLL), 0.2],  // set it down
+    [0.4, down(-side, OPEN, side * CARRY_ROLL), 0.3],  // release
+    [0.8, above(-side, OPEN * 0.6, 0), 0]              // back off
+  ];
+}
+
+function buildTimeline() {
+  const steps = [...half(1), ...half(-1)];
+  const frames = []; // { t0, t1, from, to }: move from t0 to t1, then hold `to`
+  let t = 0, prev = steps[steps.length - 1][1];
+  for (const [move, pose, hold] of steps) {
+    frames.push({ t0: t, t1: t + move, from: prev, to: pose });
+    t += move + hold;
+    prev = pose;
+  }
+  return { frames, total: t };
+}
+
+// minimum-jerk easing: zero velocity and acceleration at both ends, like a planned trajectory
+const ease = (u) => u * u * u * (10 - 15 * u + 6 * u * u);
+
 export function createIdleSource(pose = HOME_POSE) {
+  const { frames, total } = buildTimeline();
+  let i = 0;
   return {
     id: "idle",
     label: null,
     start() {},
     stop() {},
     read(t) {
+      const tt = t % total;
+      if (tt < frames[i].t0) i = 0;
+      while (i + 1 < frames.length && frames[i + 1].t0 <= tt) i++;
+      const f = frames[i];
+      const u = f.t1 > f.t0 ? ease(Math.min(1, (tt - f.t0) / (f.t1 - f.t0))) : 1;
       const out = {};
       for (const name in pose) {
+        const a = f.from[name] ?? pose[name], b = f.to[name] ?? pose[name];
         const [amp, freq, phase] = SWAY[name] || [0, 0, 0];
         const w = 2 * Math.PI * freq;
-        out[name] = pose[name] + amp * (0.7 * Math.sin(w * t + phase) + 0.3 * Math.sin(2.3 * w * t + 2 * phase));
+        out[name] = a + (b - a) * u + amp * (0.7 * Math.sin(w * t + phase) + 0.3 * Math.sin(2.3 * w * t + 2 * phase));
       }
       return out;
     }

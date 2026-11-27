@@ -1,10 +1,10 @@
-/* Entry point for the "Now Building" 3D view. The SVG schematic stays hidden and is only shown
+/* Entry point for the hero SO-101 3D view. The SVG schematic stays hidden and is only shown
    (.no-3d) when WebGL is missing, the visitor prefers reduced motion, or the model fails to load.
    three.js and the meshes are only fetched once the card is about to scroll into view. */
-const VERSION = "7"; // bump together with the ?v= on this script in index.html
+const VERSION = "9"; // bump together with the ?v= on this script in index.html
 const URDF_URL = "assets/so101/so101.urdf";
 
-const host = document.querySelector(".now-visual");
+const host = document.querySelector(".arm-visual");
 const statusEl = document.getElementById("viz-status");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 

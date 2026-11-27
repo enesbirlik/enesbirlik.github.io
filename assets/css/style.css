@@ -214,12 +214,6 @@ section { padding-block: 88px; }
   display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center;
   position: relative; z-index: 1;
 }
-.hero-bg {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  display: flex; justify-content: flex-end; align-items: center;
-  opacity: .55;
-}
-.hero-bg svg { width: min(720px, 90%); height: auto; margin-right: -120px; }
 
 .coords {
   font-family: var(--mono); font-size: 12px; color: var(--text-faint);
@@ -335,19 +329,73 @@ section { padding-block: 88px; }
 .progress-track { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .progress-track span { display: block; height: 100%; background: repeating-linear-gradient(45deg, var(--amber) 0 8px, color-mix(in srgb, var(--amber) 70%, transparent) 8px 16px); }
 .now .link { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 13px; }
-.now-visual {
-  border-left: 1px solid var(--line);
+/* ---------- Hero SO-101 (3D viewer host, see assets/js/so101/) ---------- */
+.hero-panel { min-width: 0; }
+.panel-tabs { display: flex; gap: 4px; margin-bottom: 10px; font-family: var(--mono); }
+.panel-tabs button {
+  font: inherit; font-size: 12.5px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 4px;
+  background: transparent; color: var(--text-faint); border: 1px solid transparent;
+}
+.panel-tabs button:hover { color: var(--text); }
+.panel-tabs button[aria-selected="true"] { color: var(--text); background: var(--panel); border-color: var(--line-strong); }
+.panel-tabs .pulse-dot { margin-right: 0; }
+.panel-tabs .tab-ps { color: var(--green); font-weight: 700; }
+.hero-pane[hidden] { display: none; }
+/* the terminal takes the 3D view's height so switching tabs doesn't move the page */
+#pane-term .terminal { display: flex; flex-direction: column; aspect-ratio: 1 / 1; max-height: 520px; }
+#pane-term .term-body { flex: 1; height: auto; min-height: 0; }
+.hero-arm { margin: 0; }
+.arm-visual {
+  aspect-ratio: 1 / 1; max-height: 520px; width: 100%; overflow: hidden;
   background:
     linear-gradient(var(--grid-major) 1px, transparent 1px) 0 0 / 20px 20px,
     linear-gradient(90deg, var(--grid-major) 1px, transparent 1px) 0 0 / 20px 20px,
     var(--panel-2);
   display: grid; place-items: center; padding: 24px; position: relative;
 }
-.now-visual .schematic { width: 100%; max-width: 340px; height: auto; }
+.arm-visual .schematic { width: 100%; max-width: 340px; height: auto; }
+.arm-caption {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--text-faint);
+}
+.arm-caption a { color: var(--cyan); }
+.pulse-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px;
+  background: var(--green); vertical-align: 1px; animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* ---------- Build log panel (Now Building, right column) ---------- */
+.buildlog {
+  border-left: 1px solid var(--line); background: var(--panel-2);
+  padding: 32px 28px; display: flex; flex-direction: column;
+}
+.buildlog-label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-faint); margin: 0 0 10px;
+}
+.buildlog-label .ps { color: var(--green); }
+#buildlog-title { text-transform: none; letter-spacing: 0; font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
+.devlog-count { float: right; text-transform: none; letter-spacing: 0; color: var(--cyan); }
+.buildlog-q {
+  margin: 0 0 28px; padding-left: 14px; border-left: 2px solid var(--amber);
+  font-size: 15px; line-height: 1.55; color: var(--text);
+}
+.devlog { list-style: none; padding: 0; margin: 0 0 24px; display: grid; }
+.devlog a {
+  display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 10px 0;
+  border-top: 1px dashed var(--line-strong); color: var(--text-dim); font-size: 14px; line-height: 1.45;
+}
+.devlog li:last-child a { border-bottom: 1px dashed var(--line-strong); }
+.devlog .day { font-family: var(--mono); font-size: 12px; color: var(--green); padding-top: 1px; }
+.devlog a:hover .t { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.buildlog .cta { margin-top: auto; }
+.buildlog-note { font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); margin: 12px 0 0; }
 /* URDF viewer (assets/js/so101/). The 2D schematic keeps its space so nothing shifts on load,
    but it only shows when the 3D view can't run (.no-3d, set by viewer.js, or <noscript>) */
-.now-visual .schematic { visibility: hidden; }
-.now-visual.no-3d .schematic { visibility: visible; }
+.arm-visual .schematic { visibility: hidden; }
+.arm-visual.no-3d .schematic { visibility: visible; }
 .viz { position: absolute; inset: 0; }
 .viz canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .viz canvas:active { cursor: grabbing; }
@@ -364,9 +412,9 @@ section { padding-block: 88px; }
 .viz-status:empty { display: none; }
 .viz-credit { display: none; position: absolute; top: 12px; left: 14px; font-family: var(--mono); font-size: 10px; color: var(--text-faint); }
 .viz-credit:hover { color: var(--cyan); }
-.now-visual.is-3d .viz-credit { display: block; }
-.now-visual > .fig-label, .viz-status, .viz-credit { z-index: 1; }
-.now-visual > .fig-label { pointer-events: none; }
+.arm-visual.is-3d .viz-credit { display: block; }
+.arm-visual > .fig-label, .viz-status, .viz-credit { z-index: 1; }
+.arm-visual > .fig-label { pointer-events: none; }
 .fig-label {
   position: absolute; left: 14px; bottom: 12px;
   font-family: var(--mono); font-size: 11px; color: var(--text-faint); letter-spacing: .06em;
@@ -499,7 +547,8 @@ section { padding-block: 88px; }
 .contact h2 { font-family: var(--mono); font-size: clamp(26px, 4vw, 38px); margin: 0 0 12px; letter-spacing: -0.02em; }
 .contact p { color: var(--text-dim); margin: 0 auto 26px; max-width: 520px; }
 .contact .cta { justify-content: center; }
-.email-line { font-family: var(--mono); font-size: 15px; margin-top: 22px; color: var(--text-dim); }
+
+.contact .email-line { font-family: var(--mono); font-size: 15px; margin: 22px auto 0; color: var(--text-dim); }
 
 footer {
   border-top: 1px solid var(--line); padding-block: 28px;
@@ -528,9 +577,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 /* ---------- Animations ---------- */
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-@keyframes sweep { to { transform: rotate(360deg); } }
 @keyframes dash { to { stroke-dashoffset: 0; } }
-.lidar-sweep { transform-origin: 360px 360px; animation: sweep 6s linear infinite; }
 .arm-swing { transform-origin: 170px 250px; animation: swing 7s ease-in-out infinite; }
 .arm-swing-2 { transform-origin: 230px 140px; animation: swing2 7s ease-in-out infinite; }
 @keyframes swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
@@ -545,12 +592,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-  .hero-bg { opacity: .3; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .now { grid-template-columns: 1fr; }
-  .now-visual { border-left: 0; border-top: 1px solid var(--line); min-height: 260px; }
+  .buildlog { border-left: 0; border-top: 1px solid var(--line); }
+  .hero-arm { max-width: 560px; }
   .project, .project:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
   .project-media, .project:nth-child(even) .project-media { order: 0; border: 0; border-bottom: 1px solid var(--line); min-height: 240px; aspect-ratio: 16 / 9; }
   .skills { grid-template-columns: repeat(2, 1fr); }
@@ -576,7 +623,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .wrap { padding-inline: 16px; }
   section { padding-block: 64px; }
   .hero { padding-block: 44px 40px; }
-  .term-body { height: 320px; font-size: 12px; }
+  .term-body { font-size: 12px; }
+  #pane-term .terminal { aspect-ratio: 4 / 3.4; }
+  .arm-visual { aspect-ratio: 4 / 3.4; }
+  .buildlog { padding: 24px 20px; }
   .term-body pre.ascii { font-size: 8px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat { padding: 16px; }
