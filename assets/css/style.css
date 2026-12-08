@@ -286,7 +286,7 @@ section { padding-block: 88px; }
 }
 
 /* ---------- Telemetry stats ---------- */
-.telemetry { padding-block: 0 24px; }
+.telemetry { padding-block: 56px 24px; position: relative; } /* the top padding is the rover's road (rover.js) */
 .stats {
   display: grid; grid-template-columns: repeat(4, 1fr);
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -297,6 +297,13 @@ section { padding-block: 88px; }
 .stat-label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 .stat-value { font-family: var(--mono); font-size: 30px; font-weight: 700; color: var(--green); line-height: 1.2; margin: 4px 0 2px; }
 .stat-desc { font-size: 13px; color: var(--text-dim); }
+/* Rover hand-over (assets/js/rover.js): empty slots until each card is set in */
+.rover { position: absolute; left: 0; width: 100%; pointer-events: none; z-index: 2; }
+.stats.is-awaiting .stat:not(.is-landed) > * { visibility: hidden; }
+.stats.is-awaiting .stat.is-landed { animation: stat-flash .7s ease-out; }
+.stats.is-awaiting .stat.is-landed > * { animation: stat-drop .35s ease-out; }
+@keyframes stat-flash { from { background: var(--green-dim); } }
+@keyframes stat-drop { from { opacity: 0; transform: translateY(-8px); } }
 
 /* ---------- Now building ---------- */
 .now {
