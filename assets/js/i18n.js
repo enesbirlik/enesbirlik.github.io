@@ -136,6 +136,9 @@ window.I18N_TR = {
   "Simulation & UI": "Simülasyon & Arayüz",
   "Tools": "Araçlar",
 
+  // Footer note
+  "Anonymous visit counts, no cookies": "Anonim ziyaret sayımı, çerez yok",
+
   // Awards
   "Awards & Research": "Ödüller & Araştırma",
   "1st": "1.",

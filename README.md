@@ -91,3 +91,9 @@ and the `?v=` on its `<script>` tag so browsers pick up the new files.
 Each longer project story is its own page, e.g. `projects/so101/index.html`. It shares the site's CSS and `main.js`
 (`data-base="../../"` on `<html>` tells the script where the root is). The Turkish text sits next to the page in `i18n.js`,
 keyed by the exact English text, so change both together.
+
+## Visit counts
+
+[GoatCounter](https://enesbirlik.goatcounter.com) counts page views without cookies. Links with `data-goatcounter-click`
+are counted as events (`cv`, `email`, `github-so101`, ...). Add `?ref=cv` or `?ref=linkedin` to a shared link to see where
+visits come from; keep these general, not per company or person.
