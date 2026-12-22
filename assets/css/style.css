@@ -682,3 +682,59 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .nuke-card .btn { margin-top: 16px; }
 @keyframes flicker { 50% { opacity: .2; } }
 @keyframes fadein { from { opacity: 0; } }
+
+/* ---------- Project story pages (projects/<name>/) ---------- */
+.story section { padding-block: 56px; }
+.story .story-hero { padding-block: 40px 48px; }
+.back { font-family: var(--mono); font-size: 13px; display: inline-block; margin-bottom: 28px; }
+.story h1 {
+  font-family: var(--mono); font-weight: 800; font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.1; letter-spacing: -0.03em; margin: 14px 0 16px;
+}
+.story-hero .hero-grid { grid-template-columns: 1fr 1.15fr; }
+.shot { margin: 0; overflow: hidden; }
+.shot button { all: unset; cursor: zoom-in; display: block; width: 100%; }
+.shot button:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+.shot img, .shot video { width: 100%; height: auto; display: block; }
+.shot figcaption {
+  font-family: var(--mono); font-size: 12px; color: var(--text-dim);
+  padding: 10px 14px; border-top: 1px solid var(--line);
+}
+.prose { max-width: 720px; color: var(--text-dim); font-size: 17px; }
+.prose p { margin: 0 0 16px; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: flow; }
+.flow li { padding: 18px; color: var(--text-dim); font-size: 14px; }
+.flow b { display: block; font-family: var(--mono); font-size: 14px; color: var(--text); margin-bottom: 6px; }
+.flow b::before { counter-increment: flow; content: counter(flow) " "; color: var(--green); }
+.lessons { display: grid; gap: 18px; }
+.lesson { padding: 26px 28px; }
+.lesson h3 { font-family: var(--mono); font-size: 19px; line-height: 1.35; margin: 0 0 14px; }
+.lesson dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 8px 16px; }
+.lesson dt { font-family: var(--mono); font-size: 13px; color: var(--cyan); padding-top: 2px; }
+.lesson dd { margin: 0; color: var(--text-dim); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.table-wrap { overflow-x: auto; }
+.results { width: 100%; border-collapse: collapse; font-size: 15px; }
+.results th, .results td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.results tr:last-child > * { border-bottom: 0; }
+.results thead th { font-family: var(--mono); font-size: 12px; color: var(--text-dim); font-weight: 500; }
+.results tbody th { font-weight: 600; }
+.results td { font-family: var(--mono); color: var(--green); white-space: nowrap; }
+.note-line { color: var(--text-dim); font-size: 14px; margin: 14px 0 0; }
+.posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.posts a { display: block; height: 100%; padding: 22px 24px; color: var(--text-dim); font-size: 15px; }
+.posts a:hover { text-decoration: none; border-color: var(--green); }
+.posts .when { font-family: var(--mono); font-size: 12px; color: var(--green); }
+.posts b { display: block; font-family: var(--mono); font-size: 16px; color: var(--text); margin: 4px 0 6px; }
+
+@media (max-width: 980px) {
+  .story-hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .flow, .shots, .posts { grid-template-columns: minmax(0, 1fr); }
+  .lesson { padding: 20px; }
+  .lesson dl { grid-template-columns: 1fr; gap: 2px; }
+  .lesson dd { margin-bottom: 10px; }
+  .results th, .results td { padding: 12px; }
+}

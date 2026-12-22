@@ -14,8 +14,10 @@
 
   /* ---------- Language (EN in HTML, TR from i18n.js) ---------- */
   var TR = window.I18N_TR || {};
-  var CV = { en: "assets/cv/Enes_Birlik_CV.pdf", tr: "assets/cv/Enes_Birlik_CV_TR.pdf" };
-  var TITLE = { en: document.title, tr: "Enes Birlik — Robotik Yazılım Mühendisi" };
+  // Subpages (projects/*/) set data-base="../../" and data-title-tr on <html>
+  var BASE = root.getAttribute("data-base") || "";
+  var CV = { en: BASE + "assets/cv/Enes_Birlik_CV.pdf", tr: BASE + "assets/cv/Enes_Birlik_CV_TR.pdf" };
+  var TITLE = { en: document.title, tr: root.getAttribute("data-title-tr") || "Enes Birlik — Robotik Yazılım Mühendisi" };
   var lang = "en";
 
   // Snapshot every translatable text node once, keeping surrounding whitespace
@@ -164,7 +166,7 @@
   if (validRoadmap(roadmap)) renderRoadmap();
   else roadmap = null;
 
-  if (window.fetch) {
+  if (window.fetch && document.getElementById("roadmap")) {
     fetch(ROADMAP_URL, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
@@ -278,8 +280,12 @@
     });
   });
 
-  /* ---------- Terminal ---------- */
+  /* ---------- Footer year ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- Terminal (home page only) ---------- */
   var body = document.getElementById("term-body");
+  if (!body) return;
   var PS = '<span class="term-ps">visitor@enesbirlik:<span class="path">~</span>$</span>';
 
   function scrollToSection(id) {
@@ -593,7 +599,4 @@
   body.addEventListener("mouseup", function () {
     if (!window.getSelection().toString()) input.focus({ preventScroll: true });
   });
-
-  /* ---------- Footer year ---------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
 })();

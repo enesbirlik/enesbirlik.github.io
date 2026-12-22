@@ -20,7 +20,7 @@ window.I18N_TR = {
   "in the field, not just in simulation": "sahada çalışan",
   ": localization, navigation, motion planning, and the embedded systems underneath them. I led a 35+ person team through the European Rover Challenge and won back-to-back TEKNOFEST 1st places along the way.":
     " otonom robotlar geliştiriyorum: lokalizasyon, navigasyon, hareket planlama ve bunların altındaki gömülü sistemler. European Rover Challenge'da 35+ kişilik bir takımı yönettim, bu süreçte üst üste iki TEKNOFEST birinciliği kazandım.",
-  "Download CV": "CV İndir",
+  "See my projects": "Projelerimi gör",
   "Type": "Komutlar için",
   "to see available commands.": "yazın.",
   "try:": "dene:",
@@ -44,7 +44,8 @@ window.I18N_TR = {
   // Roadmap steps are translated in data/roadmap.json, not here
   "progress": "ilerleme",
   "SO-101 digital twin · drag to rotate": "SO-101 dijital ikizi · döndürmek için sürükle",
-  "build log on GitHub ↗": "GitHub'da günlük ↗",
+  "read the full story →": "tüm hikâyeyi oku →",
+  "Read the story": "Hikâyesini oku",
   "research question": "araştırma sorusu",
   "When should control pass from a classical planner to a learned policy, and how does that handover change success rate and task time?":
     "Kontrol klasik bir planlayıcıdan öğrenilmiş bir politikaya ne zaman devredilmeli, ve bu devir başarı oranını ve görev süresini nasıl etkiler?",

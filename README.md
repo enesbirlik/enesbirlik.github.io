@@ -85,3 +85,9 @@ python3 -m venv .venv
 `--src DIR` uses a local `Simulation/SO101` folder instead of downloading, `--reduction 0.5` decimates the meshes,
 `--no-draco` writes plain GLB. After changing anything under `assets/js/so101/`, bump `VERSION` in `viewer.js`
 and the `?v=` on its `<script>` tag so browsers pick up the new files.
+
+## Project pages
+
+Each longer project story is its own page, e.g. `projects/so101/index.html`. It shares the site's CSS and `main.js`
+(`data-base="../../"` on `<html>` tells the script where the root is). The Turkish text sits next to the page in `i18n.js`,
+keyed by the exact English text, so change both together.
