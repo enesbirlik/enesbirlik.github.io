@@ -111,69 +111,30 @@ window.I18N_TR = {
   "R&D Software Engineer": "Ar-Ge Yazılım Mühendisi",
   "Active": "Aktif",
   "Sep 2026 – Present": "Eyl 2026 – Günümüz",
-  "Developing software, UIs and hardware integration for STM32-based industrial systems, contributing to IoT-based control, communication and monitoring infrastructure.":
-    "STM32 tabanlı endüstriyel sistemler için yazılım, arayüz ve donanım entegrasyonu geliştirerek IoT tabanlı kontrol, haberleşme ve izleme altyapısına katkı.",
-  "Built touchscreen machine interfaces, PC-based test/simulation tools and data-management solutions with LVGL, C/C++ and Python.":
-    "LVGL, C/C++ ve Python ile dokunmatik makine arayüzleri, PC tabanlı test/simülasyon araçları ve veri yönetimi çözümleri.",
-  "Debugging, performance tuning, serial communication and firmware validation, with every feature verified on physical hardware.":
-    "Hata ayıklama, performans iyileştirme, seri haberleşme ve firmware doğrulama; tüm özellikler fiziksel donanımda test edildi.",
   "Software Engineer Intern": "Yazılım Mühendisi Stajyeri",
   "Jul 2025 – Aug 2025": "Tem 2025 – Ağu 2025",
-  "Developed cross-platform C++ applications for robotic systems, ensuring stable hardware communication.":
-    "Robotik sistemler için kararlı donanım iletişimi sağlayan çapraz platform C++ uygulamaları geliştirdim.",
-  "Designed and tested Qt-based GUIs, improving usability and reducing interaction latency.":
-    "Qt tabanlı arayüzler tasarlayıp test ettim; kullanılabilirliği artırıp etkileşim gecikmesini azalttım.",
-  "Debugged serial communication and real-time data handling for embedded device integration.":
-    "Gömülü cihaz entegrasyonu için seri haberleşme ve gerçek zamanlı veri işleme hatalarını ayıkladım.",
-  "Team Leader": "Takım Lideri",
-  "Oct 2024 – Jun 2025": "Eki 2024 – Haz 2025",
-  "Led a 35+ member interdisciplinary engineering team for the European Rover Challenge.":
-    "European Rover Challenge için 35+ kişilik disiplinlerarası mühendislik takımını yönettim.",
-  "Oversaw full-stack integration of rover subsystems: 6-DOF manipulator, ROS2 navigation stack, vision and autonomous mission software.":
-    "Rover alt sistemlerinin uçtan uca entegrasyonunu yönettim: 6-DOF manipülatör, ROS2 navigasyon yığını, görüntü işleme ve otonom görev yazılımı.",
-  "Built a real-time digital twin (RViz / MoveIt GUI) for field debugging and monitoring.":
-    "Saha hata ayıklama ve izleme için gerçek zamanlı dijital ikiz (RViz / MoveIt GUI) geliştirdim.",
-  "Coordinated technical documentation, field-test protocols and competition strategy.":
-    "Teknik dokümantasyon, saha testi protokolleri ve yarışma stratejisini koordine ettim.",
   "Jul 2024 – Aug 2024": "Tem 2024 – Ağu 2024",
-  "Developed WPF interfaces and LiDAR visualization tools for industrial autonomous mobile robots in C#.":
-    "Endüstriyel otonom mobil robotlar için C# ile WPF arayüzleri ve LiDAR görselleştirme araçları geliştirdim.",
-  "Hands-on experience with industrial AMR platforms and autonomous navigation systems.":
-    "Endüstriyel AMR platformları ve otonom navigasyon sistemlerinde uygulamalı deneyim.",
-  "Software Team Lead": "Yazılım Ekibi Lideri",
-  "Sep 2023 – Oct 2024": "Eyl 2023 – Eki 2024",
-  "Led the robotics software team implementing a ROS2 navigation stack with Nav2, AMCL and SLAM Toolbox.":
-    "Nav2, AMCL ve SLAM Toolbox ile ROS2 navigasyon yığını geliştiren robotik yazılım ekibine liderlik ettim.",
-  "Integrated the IMU + GPS + LiDAR + ZED2 stereo camera fusion pipeline.":
-    "IMU + GPS + LiDAR + ZED2 stereo kamera füzyon hattını entegre ettim.",
-  "Developed computer vision and autonomous mission algorithms; managed team dev-ops and documentation.":
-    "Bilgisayarla görü ve otonom görev algoritmaları geliştirdim; ekip geliştirme süreçlerini ve dokümantasyonu yönettim.",
-  "Team Member": "Ekip Üyesi",
-  "Oct 2021 – Sep 2023": "Eki 2021 – Eyl 2023",
-  "Worked on SLAM (RTAB-Map, Cartographer, SLAM Toolbox), AGV testing and ROS applications.":
-    "SLAM (RTAB-Map, Cartographer, SLAM Toolbox), AGV testleri ve ROS uygulamaları üzerinde çalıştım.",
-  "Built Gazebo and Blender simulation environments and 3D models across mechanical, electronics and software teams.":
-    "Mekanik, elektronik ve yazılım ekipleri için Gazebo ve Blender simülasyon ortamları ve 3D modeller oluşturdum.",
+  "I build the software, touchscreen interfaces and test tools of STM32-based industrial machines, and verify every feature on the hardware.": "STM32 tabanlı endüstriyel makinelerin yazılımını, dokunmatik arayüzlerini ve test araçlarını geliştiriyor, her özelliği donanım üzerinde doğruluyorum.",
+  "Built cross-platform C++ applications and Qt interfaces for robotic systems, down to the serial link with the hardware.": "Robotik sistemler için çapraz platform C++ uygulamaları ve Qt arayüzleri geliştirdim, donanımla seri haberleşme dahil.",
+  "Team Member → Software Lead → Team Leader": "Ekip Üyesi → Yazılım Lideri → Takım Lideri",
+  "Oct 2021 – Jun 2025": "Eki 2021 – Haz 2025",
+  "team website ↗": "takımın sitesi ↗",
+  "Joined as a team member working on SLAM and simulation, then led the software team through its ROS2 navigation stack. As team leader I ran a 35+ person team and its field tests for the European Rover Challenge.": "SLAM ve simülasyon üzerinde çalışan bir ekip üyesi olarak başladım, sonra ROS2 navigasyon yığınını geliştiren yazılım ekibine liderlik ettim. Takım lideri olarak European Rover Challenge için 35+ kişilik takımı ve saha testlerini yönettim.",
+  "Built WPF interfaces and LiDAR visualization tools in C# for industrial mobile robots.": "Endüstriyel mobil robotlar için C# ile WPF arayüzleri ve LiDAR görselleştirme araçları geliştirdim.",
+  "The full history is in": "Tüm geçmişim",
+  "my CV": "CV'mde",
 
   // Skills
   "Tech Stack": "Teknoloji Yığını",
   "Languages": "Programlama Dilleri",
-  "Frameworks & Tools": "Framework & Araçlar",
-  "Hardware & Embedded": "Donanım & Gömülü",
-  "Encoders": "Enkoderler",
-  "Servos": "Servolar",
-  "Simulation & Design": "Simülasyon & Tasarım",
-  "Control & Perception": "Kontrol & Algılama",
-  "Stereo Vision": "Stereo Görüş",
-  "UI & Visualization": "Arayüz & Görselleştirme",
-  "Digital Twin": "Dijital İkiz",
-  "RViz Dashboards": "RViz Panelleri",
   "Turkish": "Türkçe",
   "native": "ana dil",
   "English": "İngilizce",
   "upper-intermediate (B2)": "üst-orta seviye (B2)",
-  "Soft skills": "Kişisel beceriler",
-  "team leadership · project management · problem solving": "takım liderliği · proje yönetimi · problem çözme",
+  "Robotics": "Robotik",
+  "Embedded": "Gömülü",
+  "Simulation & UI": "Simülasyon & Arayüz",
+  "Tools": "Araçlar",
 
   // Awards
   "Awards & Research": "Ödüller & Araştırma",
