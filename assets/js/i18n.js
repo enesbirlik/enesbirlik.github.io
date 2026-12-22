@@ -18,8 +18,8 @@ window.I18N_TR = {
   "Embodied AI": "Embodied AI",
   "I build autonomous robots that work": "Sadece simülasyonda değil,",
   "in the field, not just in simulation": "sahada çalışan",
-  ": localization, navigation, motion planning, and the embedded systems underneath them. I led a 35+ person team through the European Rover Challenge and won back-to-back TEKNOFEST 1st places along the way.":
-    " otonom robotlar geliştiriyorum: lokalizasyon, navigasyon, hareket planlama ve bunların altındaki gömülü sistemler. European Rover Challenge'da 35+ kişilik bir takımı yönettim, bu süreçte üst üste iki TEKNOFEST birinciliği kazandım.",
+  ": localization, navigation, motion planning, and the embedded systems underneath them. I led a 35+ person team through the European Rover Challenge, won 1st place at TEKNOFEST in 2024 and mentored the 2025 winners.":
+    " otonom robotlar geliştiriyorum: lokalizasyon, navigasyon, hareket planlama ve bunların altındaki gömülü sistemler. European Rover Challenge'da 35+ kişilik bir takımı yönettim, TEKNOFEST'te 2024'te birincilik kazandım, 2025'te birinci olan takıma mentorluk yaptım.",
   "See my projects": "Projelerimi gör",
   "Type": "Komutlar için",
   "to see available commands.": "yazın.",
